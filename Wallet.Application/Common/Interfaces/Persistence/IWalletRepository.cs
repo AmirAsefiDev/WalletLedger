@@ -1,4 +1,6 @@
-﻿namespace Wallet.Application.Common.Interfaces.Persistence;
+﻿using Wallet.Domain;
+
+namespace Wallet.Application.Common.Interfaces.Persistence;
 
 public interface IWalletRepository
 {
@@ -7,4 +9,11 @@ public interface IWalletRepository
 
     void Add(Domain.Wallet wallet);
     Task SaveChangesForCreateAsync(CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<Domain.Wallet>> GetByIdsOrderedForUpdateAsync(Guid firstId, Guid secondId,
+        CancellationToken ct = default);
+
+    void AddTransaction(WalletTransaction wt);
+    Task<Domain.Wallet?> GetByIdAsNoTrackingAsync(Guid walletId, CancellationToken ct = default);
+    Task SaveChangesAsync(CancellationToken ct = default);
 }

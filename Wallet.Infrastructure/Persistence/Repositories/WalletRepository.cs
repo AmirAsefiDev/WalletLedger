@@ -2,6 +2,7 @@
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Wallet.Application.Common.Interfaces.Persistence;
+using Wallet.Domain;
 using Wallet.Infrastructure.Persistence.Context;
 
 namespace Wallet.Infrastructure.Persistence.Repositories;
@@ -40,6 +41,28 @@ public class WalletRepository : IWalletRepository
         {
             throw new DomainException("A wallet already exists for this user and currency.");
         }
+    }
+
+    public async Task<IReadOnlyList<Domain.Wallet>> GetByIdsOrderedForUpdateAsync(Guid firstId, Guid secondId,
+        CancellationToken ct = default)
+    {
+        return await _db.Wallets.Where(x => x.Id == firstId || x.Id == secondId).OrderBy(x => x.Id)
+            .ToListAsync(ct);
+    }
+
+    public void AddTransaction(WalletTransaction wt)
+    {
+        _db.WalletTransactions.Add(wt);
+    }
+
+    public async Task SaveChangesAsync(CancellationToken ct = default)
+    {
+        await _db.SaveChangesAsync(ct);
+    }
+
+    public async Task<Domain.Wallet?> GetByIdAsNoTrackingAsync(Guid walletId, CancellationToken ct = default)
+    {
+        return await _db.Wallets.AsNoTracking().FirstOrDefaultAsync(x => x.Id == walletId, ct);
     }
 
     private static bool IsUniqueConstraintViolation(DbUpdateException ex)

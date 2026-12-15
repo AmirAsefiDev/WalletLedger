@@ -14,8 +14,6 @@
 	</ItemGroup>
   <ItemGroup>
     <Folder Include="Common\Interfaces\Infrastructure\" />
-    <Folder Include="Features\Transfer\" />
-    <Folder Include="Features\TopUp\" />
   </ItemGroup>
 
   <PropertyGroup>

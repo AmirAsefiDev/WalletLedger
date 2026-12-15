@@ -16,6 +16,7 @@ public static class DependencyInjection
         services.AddSingleton<IDbConnectionFactory, SqlConnectionFactory>();
 
         services.AddScoped<IWalletRepository, WalletRepository>();
+
         return services;
     }
 }
