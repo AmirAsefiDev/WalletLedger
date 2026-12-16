@@ -1,4 +1,8 @@
 services:
+wallet-api:
+  environment:
+    # ConnectionStrings__WalletDb: "Server=sqlserver,1433;Database=WalletDb;
+    # User Id=${MSSQL_SA_USER};Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;"
   sqlserver:
     image: mcr.microsoft.com/mssql/server:2022-latest
     container_name: walletledger-sqlserver
