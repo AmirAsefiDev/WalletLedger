@@ -1,8 +1,11 @@
 ﻿using MassTransit;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Wallet.Application.Common.Interfaces.Infrastructure;
 using Wallet.Application.Common.Interfaces.Persistence;
 using Wallet.Application.Common.Interfaces.Persistence.Data;
+using Wallet.Infrastructure.Messaging;
+using Wallet.Infrastructure.Messaging.Consumers;
 using Wallet.Infrastructure.Persistence.Dapper;
 using Wallet.Infrastructure.Persistence.Repositories;
 
@@ -19,6 +22,9 @@ public static class DependencyInjection
         services.AddScoped<IWalletRepository, WalletRepository>();
         services.AddMassTransit(x =>
         {
+            x.AddConsumer<PaymentSucceededConsumer>();
+            x.AddConsumer<PaymentFailedConsumer>();
+
             x.SetKebabCaseEndpointNameFormatter();
             x.UsingRabbitMq((context, cfg) =>
             {
@@ -32,6 +38,8 @@ public static class DependencyInjection
                 cfg.ConfigureEndpoints(context);
             });
         });
+        services.AddScoped<IIntegrationEventPublisher, MassTransitEventPublisher>();
+
         return services;
     }
 }

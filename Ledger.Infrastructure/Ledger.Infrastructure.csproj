@@ -21,6 +21,7 @@
 	<ItemGroup>
 		<ProjectReference Include="..\Ledger.Application\Ledger.Application.csproj" />
 		<ProjectReference Include="..\Ledger.Domain\Ledger.Domain.csproj" />
+		<ProjectReference Include="..\Shared\Contracts\Contracts.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>

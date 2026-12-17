@@ -1,5 +1,7 @@
 ﻿using BuildingBlocks;
+using Contracts.Events;
 using MediatR;
+using Payment.Application.Common.Interfaces.Infrastructure;
 using Payment.Application.Common.Interfaces.Persistence;
 using Payment.Domain;
 
@@ -8,10 +10,12 @@ namespace Payment.Application.Features.ProcessCallback;
 public sealed class ProcessCallbackHandler : IRequestHandler<ProcessCallbackCommand, ProcessCallbackResponse>
 {
     private readonly IPaymentRepository _paymentRepository;
+    private readonly IIntegrationEventPublisher _eventPublisher;
 
-    public ProcessCallbackHandler(IPaymentRepository paymentRepository)
+    public ProcessCallbackHandler(IPaymentRepository paymentRepository, IIntegrationEventPublisher eventPublisher)
     {
         _paymentRepository = paymentRepository;
+        _eventPublisher = eventPublisher;
     }
 
     public async Task<ProcessCallbackResponse> Handle(
@@ -71,6 +75,15 @@ public sealed class ProcessCallbackHandler : IRequestHandler<ProcessCallbackComm
                 paymentRequest.Id,
                 request.ReportedStatus,
                 true);
+        //publish events
+        if (paymentRequest.Status == PaymentStatus.Succeeded)
+            await _eventPublisher.PublishAsync(new PaymentSucceeded(paymentRequest.Id, paymentRequest.TopUpId,
+                paymentRequest.WalletId, paymentRequest.AmountMinor, paymentRequest.Currency, eventId, Guid.NewGuid(),
+                DateTimeOffset.UtcNow), cancellationToken);
+        else
+            await _eventPublisher.PublishAsync(new PaymentFailed(paymentRequest.Id, paymentRequest.TopUpId,
+                paymentRequest.WalletId, "Payment failed because payment provider was unreachable or network issues",
+                Guid.NewGuid(), DateTimeOffset.UtcNow), cancellationToken);
 
         return new ProcessCallbackResponse(
             eventId,

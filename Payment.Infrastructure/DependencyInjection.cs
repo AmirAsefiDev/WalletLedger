@@ -1,9 +1,12 @@
-﻿using MassTransit;
+﻿using Contracts.Events;
+using MassTransit;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Payment.Application.Common.Interfaces.Data;
+using Payment.Application.Common.Interfaces.Infrastructure;
 using Payment.Application.Common.Interfaces.Infrastructure.Providers;
 using Payment.Application.Common.Interfaces.Persistence;
+using Payment.Infrastructure.Messaging;
 using Payment.Infrastructure.Persistence.Dapper;
 using Payment.Infrastructure.Persistence.Repositories;
 using Payment.Infrastructure.Providers;
@@ -34,6 +37,7 @@ public static class DependencyInjection
                 cfg.ConfigureEndpoints(context);
             });
         });
+        services.AddScoped<IIntegrationEventPublisher, MassTransitEventPublisher>();
         return services;
     }
 }

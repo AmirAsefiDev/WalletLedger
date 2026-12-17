@@ -1,5 +1,10 @@
-﻿using Ledger.Application.Common.Interfaces.Data;
+﻿using Ledger.Application.Common.Interfaces.Infrastructure;
+using Ledger.Application.Common.Interfaces.Persistence;
+using Ledger.Application.Common.Interfaces.Persistence.Data;
+using Ledger.Infrastructure.Messaging;
+using Ledger.Infrastructure.Messaging.Consumers;
 using Ledger.Infrastructure.Persistence.Dapper;
+using Ledger.Infrastructure.Persistence.Repositories;
 using MassTransit;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -15,6 +20,10 @@ public static class DependencyInjection
 
         services.AddMassTransit(x =>
         {
+            x.AddConsumer<WalletTopUpCompletedConsumer>();
+            x.AddConsumer<TransferCompletedConsumer>();
+            x.AddConsumer<TransferCompletedFaultConsumer>();
+
             x.SetKebabCaseEndpointNameFormatter();
             x.UsingRabbitMq((context, cfg) =>
             {
@@ -28,6 +37,8 @@ public static class DependencyInjection
                 cfg.ConfigureEndpoints(context);
             });
         });
+        services.AddScoped<IIntegrationEventPublisher, MassTransitEventPublisher>();
+        services.AddScoped<ILedgerRepository, LedgerRepository>();
         return services;
     }
 }

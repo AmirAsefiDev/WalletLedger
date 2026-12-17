@@ -1,7 +1,7 @@
 ﻿using System.Data;
 using System.Data.Common;
 
-namespace Ledger.Application.Common.Interfaces.Data;
+namespace Ledger.Application.Common.Interfaces.Persistence.Data;
 
 public interface IDbConnectionFactory
 {

@@ -1,8 +1,8 @@
 ﻿using System.Data;
 using System.Data.Common;
 using Microsoft.Extensions.Configuration;
-using Ledger.Application.Common.Interfaces.Data;
 using Microsoft.Data.SqlClient;
+using Ledger.Application.Common.Interfaces.Persistence.Data;
 
 namespace Ledger.Infrastructure.Persistence.Dapper;
 

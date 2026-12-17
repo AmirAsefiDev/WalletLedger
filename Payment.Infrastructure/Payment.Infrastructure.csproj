@@ -18,12 +18,12 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\Ledger.Domain\Ledger.Domain.csproj" />
 		<ProjectReference Include="..\Payment.Application\Payment.Application.csproj" />
 		<ProjectReference Include="..\Payment.Domain\Payment.Domain.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>
+	  <Folder Include="Messaging\" />
 	  <Folder Include="Providers\" />
 	</ItemGroup>
 

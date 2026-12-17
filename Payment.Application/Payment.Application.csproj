@@ -17,5 +17,6 @@
 
 	<ItemGroup>
 	  <ProjectReference Include="..\Payment.Domain\Payment.Domain.csproj" />
+	  <ProjectReference Include="..\Shared\Contracts\Contracts.csproj" />
 	</ItemGroup>
 </Project>

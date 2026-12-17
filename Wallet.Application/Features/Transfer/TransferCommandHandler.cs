@@ -1,5 +1,7 @@
-﻿using MediatR;
+﻿using Contracts.Events;
+using MediatR;
 using Wallet.Application.Common.Interfaces.Auth;
+using Wallet.Application.Common.Interfaces.Infrastructure;
 using Wallet.Application.Common.Interfaces.Persistence;
 
 namespace Wallet.Application.Features.Transfer;
@@ -8,11 +10,14 @@ public sealed class TransferCommandHandler : IRequestHandler<TransferCommand, Tr
 {
     private readonly ICurrentUserService _currentUserService;
     private readonly IWalletRepository _walletRepository;
+    private readonly IIntegrationEventPublisher _eventPublisher;
 
-    public TransferCommandHandler(ICurrentUserService currentUserService, IWalletRepository walletRepository)
+    public TransferCommandHandler(ICurrentUserService currentUserService, IWalletRepository walletRepository,
+        IIntegrationEventPublisher eventPublisher)
     {
         _currentUserService = currentUserService;
         _walletRepository = walletRepository;
+        _eventPublisher = eventPublisher;
     }
 
     public async Task<TransferResponse> Handle(TransferCommand request, CancellationToken cancellationToken)
@@ -43,6 +48,12 @@ public sealed class TransferCommandHandler : IRequestHandler<TransferCommand, Tr
         _walletRepository.AddTransaction(transferIn);
 
         await _walletRepository.SaveChangesAsync(cancellationToken);
+
+        //publish event
+        await _eventPublisher.PublishAsync(
+            new TransferCompleted(transferId, fromWallet.Id, toWallet.Id, request.AmountMinor, fromWallet.Currency,
+                Guid.NewGuid(), DateTimeOffset.UtcNow), cancellationToken);
+
         return new TransferResponse(transferId, request.FromWalletId, request.ToWalletId, request.AmountMinor,
             fromWallet.Currency, fromWallet.AvailableMinor);
     }

@@ -1,5 +1,5 @@
 ﻿using Dapper;
-using Ledger.Application.Common.Interfaces.Data;
+using Ledger.Application.Common.Interfaces.Persistence.Data;
 using Ledger.Domain;
 using MediatR;
 

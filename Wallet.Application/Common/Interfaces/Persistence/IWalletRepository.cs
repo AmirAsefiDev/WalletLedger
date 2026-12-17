@@ -15,5 +15,10 @@ public interface IWalletRepository
 
     void AddTransaction(WalletTransaction wt);
     Task<Domain.Wallet?> GetByIdAsNoTrackingAsync(Guid walletId, CancellationToken ct = default);
+    Task<Domain.Wallet?> GetByIdAsync(Guid walletId, CancellationToken ct = default);
+
+    Task<WalletTransaction?> LookupTransactionBy(WalletTransactionType type, Guid walletId, Guid referenceId,
+        CancellationToken cancellationToken = default);
+
     Task SaveChangesAsync(CancellationToken ct = default);
 }

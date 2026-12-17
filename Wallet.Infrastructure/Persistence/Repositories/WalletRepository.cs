@@ -55,6 +55,18 @@ public class WalletRepository : IWalletRepository
         _db.WalletTransactions.Add(wt);
     }
 
+    public async Task<Domain.Wallet?> GetByIdAsync(Guid walletId, CancellationToken ct = default)
+    {
+        return await _db.Wallets.FirstOrDefaultAsync(x => x.Id == walletId, ct);
+    }
+
+    public async Task<WalletTransaction?> LookupTransactionBy(WalletTransactionType type, Guid walletId,
+        Guid referenceId, CancellationToken cancellationToken = default)
+    {
+        return await _db.WalletTransactions.FirstOrDefaultAsync(x =>
+            x.Type == type && x.WalletId == walletId && x.ReferenceId == referenceId, cancellationToken);
+    }
+
     public async Task SaveChangesAsync(CancellationToken ct = default)
     {
         await _db.SaveChangesAsync(ct);

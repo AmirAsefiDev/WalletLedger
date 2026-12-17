@@ -14,9 +14,6 @@
 		<PackageReference Include="MassTransit.Abstractions" Version="8.5.12" />
 
 	</ItemGroup>
-  <ItemGroup>
-    <Folder Include="Common\Interfaces\Infrastructure\" />
-  </ItemGroup>
 
   <PropertyGroup>
     <TargetFramework>net9.0</TargetFramework>
