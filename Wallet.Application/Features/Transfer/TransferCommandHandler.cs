@@ -47,12 +47,11 @@ public sealed class TransferCommandHandler : IRequestHandler<TransferCommand, Tr
             request.ToWalletId, transferId);
         _walletRepository.AddTransaction(transferIn);
 
-        await _walletRepository.SaveChangesAsync(cancellationToken);
-
         //publish event
         await _eventPublisher.PublishAsync(
             new TransferCompleted(transferId, fromWallet.Id, toWallet.Id, request.AmountMinor, fromWallet.Currency,
                 Guid.NewGuid(), DateTimeOffset.UtcNow), cancellationToken);
+        await _walletRepository.SaveChangesAsync(cancellationToken);
 
         return new TransferResponse(transferId, request.FromWalletId, request.ToWalletId, request.AmountMinor,
             fromWallet.Currency, fromWallet.AvailableMinor);

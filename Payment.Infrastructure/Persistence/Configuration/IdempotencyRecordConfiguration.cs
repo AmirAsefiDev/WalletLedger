@@ -1,7 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Payment.Infrastructure.Persistence.Idempotency;
 
-namespace Payment.Infrastructure.Persistence.Idempotency;
+namespace Payment.Infrastructure.Persistence.Configuration;
 
 internal class IdempotencyRecordConfiguration : IEntityTypeConfiguration<IdempotencyRecord>
 {

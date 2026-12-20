@@ -1,6 +1,7 @@
 ﻿using System.Reflection;
 using Microsoft.EntityFrameworkCore;
 using Wallet.Infrastructure.Persistence.Idempotency;
+using Wallet.Infrastructure.Persistence.Outbox;
 
 namespace Wallet.Infrastructure.Persistence.Context;
 
@@ -13,6 +14,7 @@ public class WalletDbContext : DbContext
     public DbSet<Domain.Wallet> Wallets { get; set; }
     public DbSet<Domain.WalletTransaction> WalletTransactions { get; set; }
     public DbSet<IdempotencyRecord> IdempotencyRecords { get; set; }
+    public DbSet<OutboxMessage> OutboxMessages { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

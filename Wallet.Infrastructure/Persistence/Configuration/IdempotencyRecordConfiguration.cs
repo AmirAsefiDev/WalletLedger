@@ -1,7 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Wallet.Infrastructure.Persistence.Idempotency;
 
-namespace Wallet.Infrastructure.Persistence.Idempotency;
+namespace Wallet.Infrastructure.Persistence.Configuration;
 
 internal class IdempotencyRecordConfiguration : IEntityTypeConfiguration<IdempotencyRecord>
 {

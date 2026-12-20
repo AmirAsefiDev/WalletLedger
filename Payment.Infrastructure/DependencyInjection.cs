@@ -8,6 +8,7 @@ using Payment.Application.Common.Interfaces.Infrastructure.Providers;
 using Payment.Application.Common.Interfaces.Persistence;
 using Payment.Infrastructure.Messaging;
 using Payment.Infrastructure.Persistence.Dapper;
+using Payment.Infrastructure.Persistence.Outbox;
 using Payment.Infrastructure.Persistence.Repositories;
 using Payment.Infrastructure.Providers;
 
@@ -37,7 +38,8 @@ public static class DependencyInjection
                 cfg.ConfigureEndpoints(context);
             });
         });
-        services.AddScoped<IIntegrationEventPublisher, MassTransitEventPublisher>();
+        //services.AddScoped<IIntegrationEventPublisher, MassTransitEventPublisher>();
+        services.AddScoped<IIntegrationEventPublisher, OutboxIntegrationEventPublisher>();
         return services;
     }
 }

@@ -67,14 +67,7 @@ public sealed class ProcessCallbackHandler : IRequestHandler<ProcessCallbackComm
             request.AmountMinor,
             request.RawPayload);
         _paymentRepository.AddCallbackLog(callbackLog);
-        // 5. Handle 2ms concurrent duplicate webhook (2601/2627 on ProviderEventId)
-        var saved = await _paymentRepository.TrySaveCallbackAsync(eventId, cancellationToken);
-        if (!saved)
-            return new ProcessCallbackResponse(
-                eventId,
-                paymentRequest.Id,
-                request.ReportedStatus,
-                true);
+
         //publish events
         if (paymentRequest.Status == PaymentStatus.Succeeded)
             await _eventPublisher.PublishAsync(new PaymentSucceeded(paymentRequest.Id, paymentRequest.TopUpId,
@@ -84,6 +77,15 @@ public sealed class ProcessCallbackHandler : IRequestHandler<ProcessCallbackComm
             await _eventPublisher.PublishAsync(new PaymentFailed(paymentRequest.Id, paymentRequest.TopUpId,
                 paymentRequest.WalletId, "Payment failed because payment provider was unreachable or network issues",
                 Guid.NewGuid(), DateTimeOffset.UtcNow), cancellationToken);
+
+        // 5. Handle 2ms concurrent duplicate webhook (2601/2627 on ProviderEventId)
+        var saved = await _paymentRepository.TrySaveCallbackAsync(eventId, cancellationToken);
+        if (!saved)
+            return new ProcessCallbackResponse(
+                eventId,
+                paymentRequest.Id,
+                request.ReportedStatus,
+                true);
 
         return new ProcessCallbackResponse(
             eventId,
