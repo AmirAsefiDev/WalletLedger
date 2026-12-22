@@ -40,6 +40,7 @@ public static class DependencyInjection
         });
         //services.AddScoped<IIntegrationEventPublisher, MassTransitEventPublisher>();
         services.AddScoped<IIntegrationEventPublisher, OutboxIntegrationEventPublisher>();
+        services.AddHostedService<OutboxProcessor>();
         return services;
     }
 }

@@ -7,6 +7,7 @@ using Wallet.Application.Common.Interfaces.Persistence.Data;
 using Wallet.Infrastructure.Messaging;
 using Wallet.Infrastructure.Messaging.Consumers;
 using Wallet.Infrastructure.Persistence.Dapper;
+using Wallet.Infrastructure.Persistence.Inbox;
 using Wallet.Infrastructure.Persistence.Outbox;
 using Wallet.Infrastructure.Persistence.Repositories;
 
@@ -41,7 +42,8 @@ public static class DependencyInjection
         });
         //services.AddScoped<IIntegrationEventPublisher, MassTransitEventPublisher>();
         services.AddScoped<IIntegrationEventPublisher, OutboxIntegrationEventPublisher>();
-
+        services.AddHostedService<OutboxProcessor>();
+        services.AddScoped<IInboxProcessor, InboxProcessor>();
         return services;
     }
 }

@@ -4,6 +4,7 @@ using Ledger.Application.Common.Interfaces.Persistence.Data;
 using Ledger.Infrastructure.Messaging;
 using Ledger.Infrastructure.Messaging.Consumers;
 using Ledger.Infrastructure.Persistence.Dapper;
+using Ledger.Infrastructure.Persistence.Inbox;
 using Ledger.Infrastructure.Persistence.Repositories;
 using MassTransit;
 using Microsoft.Extensions.Configuration;
@@ -17,6 +18,7 @@ public static class DependencyInjection
     {
         Dapper.DefaultTypeMap.MatchNamesWithUnderscores = true;
         services.AddSingleton<IDbConnectionFactory, SqlConnectionFactory>();
+        services.AddScoped<IInboxProcessor, InboxProcessor>();
 
         services.AddMassTransit(x =>
         {
