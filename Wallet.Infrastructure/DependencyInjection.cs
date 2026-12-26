@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Wallet.Application.Common.Interfaces.Infrastructure;
 using Wallet.Application.Common.Interfaces.Persistence;
 using Wallet.Application.Common.Interfaces.Persistence.Data;
+using Wallet.Infrastructure.Clients;
 using Wallet.Infrastructure.Messaging;
 using Wallet.Infrastructure.Messaging.Consumers;
 using Wallet.Infrastructure.Persistence.Dapper;
@@ -44,6 +45,7 @@ public static class DependencyInjection
         services.AddScoped<IIntegrationEventPublisher, OutboxIntegrationEventPublisher>();
         services.AddHostedService<OutboxProcessor>();
         services.AddScoped<IInboxProcessor, InboxProcessor>();
+
         return services;
     }
 }

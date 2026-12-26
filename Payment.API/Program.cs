@@ -6,6 +6,7 @@ using Payment.Application;
 using Payment.Infrastructure;
 using Payment.Infrastructure.Persistence;
 using System.Text.Json.Serialization;
+using Payment.API.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -41,6 +42,7 @@ builder.Services.AddSwaggerGen(options =>
     });
 });
 var app = builder.Build();
+app.UseMiddleware<CorrelationIdMiddleware>();
 
 // Configure the HTTP request pipeline.
 app.UseExceptionHandler();

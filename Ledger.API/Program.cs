@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using Ledger.API.Exceptions;
+using Ledger.API.Middleware;
 using Ledger.Application;
 using Ledger.Infrastructure;
 using Ledger.Infrastructure.Persistence;
@@ -35,6 +36,7 @@ builder.Services.AddSwaggerGen(options =>
     });
 });
 var app = builder.Build();
+app.UseMiddleware<CorrelationIdMiddleware>();
 
 // Configure the HTTP request pipeline.
 app.UseExceptionHandler();
